@@ -11,7 +11,10 @@ import java.util.Scanner;
 public class BibliotecaApp {
 
     public static void main(String[] args) {
-        try (Connection conn = conectar(); Scanner in = new Scanner(System.in)) {
+        try (Connection conn = DriverManager.getConnection(
+                "",
+                "system",
+                ""); Scanner in = new Scanner(System.in)) {
             boolean sair = false;
             while (!sair) {
                 System.out.println("\n1-Acervo  2-Em aberto  3-Emprestar  4-Devolver  0-Sair");
