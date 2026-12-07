@@ -80,5 +80,34 @@ public class BibliotecaApp {
         }
     }
 
+    // Chama sp_registrar_emprestimo(p_id_leitor, p_id_exemplar, p_dias, OUT p_id_emprestimo)
+    private static void emprestar(Connection conn, Scanner in) throws SQLException {
+        System.out.print("ID do leitor: ");
+        long idLeitor = Long.parseLong(in.nextLine().trim());
+        System.out.print("ID do exemplar: ");
+        long idExemplar = Long.parseLong(in.nextLine().trim());
 
+        try (CallableStatement cs = conn.prepareCall("{call sp_registrar_emprestimo(?, ?, ?, ?)}")) {
+            cs.setLong(1, idLeitor);
+            cs.setLong(2, idExemplar);
+            cs.setInt(3, 14);
+            cs.registerOutParameter(4, Types.NUMERIC);
+            cs.execute();
+            System.out.println("Emprestimo registrado. ID: " + cs.getLong(4));
+        }
+    }
+
+    // Chama sp_registrar_devolucao(p_id_emprestimo, OUT p_multa)
+    private static void devolver(Connection conn, Scanner in) throws SQLException {
+        System.out.print("ID do emprestimo: ");
+        long idEmprestimo = Long.parseLong(in.nextLine().trim());
+
+        try (CallableStatement cs = conn.prepareCall("{call sp_registrar_devolucao(?, ?)}")) {
+            cs.setLong(1, idEmprestimo);
+            cs.registerOutParameter(2, Types.NUMERIC);
+            cs.execute();
+            BigDecimal multa = cs.getBigDecimal(2);
+            System.out.println("Devolucao registrada. Multa: R$ " + multa);
+        }
+    }
 }
