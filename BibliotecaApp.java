@@ -51,7 +51,34 @@ public class BibliotecaApp {
         }
     }
 
+    private static Connection conectar() throws SQLException {
+        Connection conn = DriverManager.getConnection(
+                System.getenv("ORACLE_URL"),
+                System.getenv("ORACLE_USER"),
+                System.getenv("ORACLE_PASSWORD"));
+        String schema = System.getenv("ORACLE_SCHEMA");
+        if (schema != null && schema.matches("[A-Za-z][A-Za-z0-9_$#]*")) {
+            try (Statement st = conn.createStatement()) {
+                st.execute("ALTER SESSION SET CURRENT_SCHEMA = " + schema);
+            }
+        }
+        return conn;
+    }
 
+    // Executa um SELECT e imprime todas as colunas
+    private static void consultar(Connection conn, String sql) throws SQLException {
+        try (Statement st = conn.createStatement(); ResultSet rs = st.executeQuery(sql)) {
+            ResultSetMetaData md = rs.getMetaData();
+            while (rs.next()) {
+                StringBuilder linha = new StringBuilder();
+                for (int i = 1; i <= md.getColumnCount(); i++) {
+                    if (i > 1) linha.append(" | ");
+                    linha.append(rs.getString(i));
+                }
+                System.out.println(linha);
+            }
+        }
+    }
 
 
 }
