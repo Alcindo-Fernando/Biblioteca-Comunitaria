@@ -12,9 +12,9 @@ public class BibliotecaApp {
 
     public static void main(String[] args) {
         try (Connection conn = DriverManager.getConnection(
-                "",
+                "jdbc:oracle:thin:@//localhost:1521/FREEPDB1",
                 "system",
-                ""); Scanner in = new Scanner(System.in)) {
+                "Cindo"); Scanner in = new Scanner(System.in)) {
             boolean sair = false;
             while (!sair) {
                 System.out.println("\n1-Acervo  2-Em aberto  3-Emprestar  4-Devolver  0-Sair");
